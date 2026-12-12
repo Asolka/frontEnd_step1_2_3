@@ -1,0 +1,610 @@
+* {
+    box-sizing: border-box;
+}
+
+/* Evite le décalage de la page quand la barre de scroll apparaît */
+html {
+    scrollbar-gutter: stable;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", "Trebuchet MS", Arial, Helvetica, sans-serif;
+    color: #4f5866;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* Fond gris clair rayé inspiré du menu Wii */
+    background-color: #f2f4f7;
+    background-image: repeating-linear-gradient(
+        0deg,
+        #f4f6f9 0px,
+        #f4f6f9 3px,
+        #e8ecf1 3px,
+        #e8ecf1 4px
+    );
+}
+
+/* En-tête et navigation */
+header {
+    background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 65%, #dfe5ec 100%);
+    color: #5b6573;
+    padding: 12px max(26px, calc((100% - 1300px) / 2 + 12px));
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 3px solid #27b7ec;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.65em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #6b7787;
+    text-shadow: 0 1px 0 #ffffff;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+header nav a {
+    display: inline-block;
+    text-decoration: none;
+    color: #55606e;
+    font-size: 0.95em;
+    font-weight: 600;
+    padding: 7px 20px;
+    border-radius: 999px;
+    background: linear-gradient(to bottom, #ffffff 0%, #edf1f5 55%, #dde3ea 100%);
+    border: 2px solid #c4cdd8;
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s, color 0.2s;
+}
+
+header nav a:hover {
+    border-color: #27b7ec;
+    color: #0095cc;
+    box-shadow: 0 0 12px rgba(39, 183, 236, 0.5);
+    transform: translateY(-1px);
+}
+
+header nav a.actif {
+    background: linear-gradient(to bottom, #54d4ff 0%, #1eb4eb 55%, #009bd6 100%);
+    color: #ffffff;
+    border-color: #0095cc;
+    box-shadow:
+        0 0 10px rgba(39, 183, 236, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Contenu principal */
+main {
+    padding: 20px 14px;
+    flex: 1;
+}
+
+/* Carte du formulaire */
+section {
+    max-width: 520px;
+    margin: 16px auto;
+    background: linear-gradient(to bottom, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid #c8d2de;
+    border-radius: 26px;
+    padding: 24px 28px;
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.08),
+        inset 0 2px 0 #ffffff;
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    color: #009ad6;
+    font-weight: 600;
+    font-size: 1.35em;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #d9e4ee;
+}
+
+/* Champs du formulaire */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.9em;
+    color: #5c6775;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border: 2px solid #cad3de;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 0.98em;
+    color: #424b57;
+    background-color: #ffffff;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input[readonly] {
+    background-color: #eef2f6;
+    color: #7c8796;
+    cursor: not-allowed;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #27b7ec;
+    box-shadow:
+        0 0 10px rgba(39, 183, 236, 0.4),
+        inset 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Bouton d'envoi du formulaire */
+button {
+    width: 100%;
+    padding: 12px 24px;
+    margin-top: 6px;
+    background: linear-gradient(to bottom, #ffffff 0%, #f0f4f8 50%, #dce4ec 100%);
+    color: #465261;
+    border: 2px solid #27b7ec;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 1.05em;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.1),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    transition: box-shadow 0.2s, transform 0.15s, background 0.2s, color 0.2s;
+}
+
+button:hover {
+    background: linear-gradient(to bottom, #ffffff 0%, #e6f7fd 55%, #cdeefa 100%);
+    color: #008cc4;
+    box-shadow:
+        0 0 16px rgba(39, 183, 236, 0.6),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 4px rgba(39, 183, 236, 0.4);
+}
+
+/* Page récapitulative des tâches */
+.section-tableau {
+    max-width: 1300px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 4px 12px;
+}
+
+.section-tableau h2 {
+    text-align: left;
+    font-size: 1.85em;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 12px;
+    color: #009ad6;
+    text-shadow: 0 1px 0 #ffffff;
+}
+
+/* Barre au-dessus du tableau (bouton nouvelle tâche + case archivées) */
+.barre-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.btn-nouvelle-tache {
+    display: inline-block;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 0.98em;
+    font-weight: 600;
+    padding: 9px 22px;
+    border-radius: 999px;
+    background: linear-gradient(to bottom, #54d4ff 0%, #1eb4eb 55%, #009bd6 100%);
+    border: 2px solid #0095cc;
+    box-shadow:
+        0 3px 8px rgba(39, 183, 236, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.btn-nouvelle-tache:hover {
+    box-shadow:
+        0 0 16px rgba(39, 183, 236, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    transform: translateY(-1px);
+}
+
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 16px;
+    background: linear-gradient(to bottom, #ffffff 0%, #edf1f5 100%);
+    border: 2px solid #cbd4df;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.filtre-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filtre-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    accent-color: #27b7ec;
+    cursor: pointer;
+}
+
+/* Tableau des tâches avec scroll horizontal si l'écran est trop petit */
+.tableau-conteneur {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 20px;
+    border: 2px solid #c8d2de;
+    background-color: #ffffff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+}
+
+th,
+td {
+    border-bottom: 1px solid #e1e8f0;
+    border-right: 1px solid #edf1f6;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th:last-child,
+td:last-child {
+    border-right: none;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+thead th {
+    background: linear-gradient(to bottom, #54d4ff 0%, #1eb4eb 55%, #009bd6 100%);
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+    border-bottom: 2px solid #008cc4;
+    white-space: nowrap;
+}
+
+/* Couleur des colonnes non triables (ID, Titre, Description, Changer le statut, Actions) */
+thead th:nth-child(1),
+thead th:nth-child(2),
+thead th:nth-child(3),
+thead th:nth-child(10),
+thead th:nth-child(11) {
+    background: linear-gradient(to bottom, #9ab0c4 0%, #768fa8 55%, #5e7891 100%);
+    border-bottom-color: #4f677d;
+}
+
+/* Colonnes cliquables pour le tri */
+thead th.triable {
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+}
+
+thead th.triable:hover {
+    background: linear-gradient(to bottom, #70dcff 0%, #2fc0f5 55%, #0ea8e2 100%);
+}
+
+.fleche-tri {
+    font-size: 0.8em;
+    margin-left: 4px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f6f9fc;
+}
+
+tbody tr:hover {
+    background-color: #eaf7fd;
+}
+
+.tableau-vide {
+    text-align: center;
+    color: #7c8796;
+    font-style: italic;
+    padding: 22px;
+}
+
+/* Boutons de changement de statut dans le tableau */
+.actions-statut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.btn-statut {
+    width: auto;
+    margin-top: 0;
+    padding: 5px 12px;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #55606e;
+    background: linear-gradient(to bottom, #ffffff 0%, #eef2f6 55%, #dfe5ec 100%);
+    border: 1.5px solid #c2ccd8;
+    border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.btn-statut:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+/* Couleurs par statut (survol + bouton actif) */
+/* 1 : Terminé (vert) */
+.btn-statut[data-status="1"]:hover:not(:disabled) {
+    border-color: #2ecc71;
+    color: #1e9650;
+    background: linear-gradient(to bottom, #ffffff 0%, #eafaf0 100%);
+    box-shadow: 0 0 8px rgba(46, 204, 113, 0.45);
+}
+
+.btn-statut.statut-actif[data-status="1"] {
+    background: linear-gradient(to bottom, #5ce085 0%, #2ecc71 55%, #22a95b 100%);
+    color: #ffffff;
+    border-color: #1e9650;
+    box-shadow:
+        0 0 8px rgba(46, 204, 113, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    cursor: default;
+    transform: none;
+}
+
+/* 2 : En cours (bleu cyan Wii) */
+.btn-statut[data-status="2"]:hover:not(:disabled) {
+    border-color: #27b7ec;
+    color: #0095cc;
+    background: linear-gradient(to bottom, #ffffff 0%, #e6f7fd 100%);
+    box-shadow: 0 0 8px rgba(39, 183, 236, 0.5);
+}
+
+.btn-statut.statut-actif[data-status="2"] {
+    background: linear-gradient(to bottom, #54d4ff 0%, #1eb4eb 55%, #009bd6 100%);
+    color: #ffffff;
+    border-color: #0095cc;
+    box-shadow:
+        0 0 8px rgba(39, 183, 236, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    cursor: default;
+    transform: none;
+}
+
+/* 3 : En pause (orange ambre) */
+.btn-statut[data-status="3"]:hover:not(:disabled) {
+    border-color: #f5a623;
+    color: #c97a06;
+    background: linear-gradient(to bottom, #ffffff 0%, #fff7e6 100%);
+    box-shadow: 0 0 8px rgba(245, 166, 35, 0.45);
+}
+
+.btn-statut.statut-actif[data-status="3"] {
+    background: linear-gradient(to bottom, #ffca5c 0%, #f5a623 55%, #e08b0b 100%);
+    color: #ffffff;
+    border-color: #cc7d08;
+    box-shadow:
+        0 0 8px rgba(245, 166, 35, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    cursor: default;
+    transform: none;
+}
+
+/* 4 : Annulée (rouge corail) */
+.btn-statut[data-status="4"]:hover:not(:disabled) {
+    border-color: #e74c3c;
+    color: #c0392b;
+    background: linear-gradient(to bottom, #ffffff 0%, #fdecec 100%);
+    box-shadow: 0 0 8px rgba(231, 76, 60, 0.45);
+}
+
+.btn-statut.statut-actif[data-status="4"] {
+    background: linear-gradient(to bottom, #ff7b7b 0%, #e74c3c 55%, #c93628 100%);
+    color: #ffffff;
+    border-color: #b82e21;
+    box-shadow:
+        0 0 8px rgba(231, 76, 60, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    cursor: default;
+    transform: none;
+}
+
+/* 5 : Pas commencée (violet lavande) */
+.btn-statut[data-status="5"]:hover:not(:disabled) {
+    border-color: #8b5cf6;
+    color: #6d42cc;
+    background: linear-gradient(to bottom, #ffffff 0%, #f3eeff 100%);
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.45);
+}
+
+.btn-statut.statut-actif[data-status="5"] {
+    background: linear-gradient(to bottom, #b088f9 0%, #8b5cf6 55%, #7342e0 100%);
+    color: #ffffff;
+    border-color: #6434cc;
+    box-shadow:
+        0 0 8px rgba(139, 92, 246, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    cursor: default;
+    transform: none;
+}
+
+/* Boutons modifier et supprimer */
+.actions-tache {
+    display: flex;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.btn-modifier,
+.btn-supprimer {
+    width: auto;
+    margin-top: 0;
+    padding: 5px 12px;
+    font-size: 0.8em;
+    font-weight: 600;
+    border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.btn-modifier {
+    color: #0088be;
+    background: linear-gradient(to bottom, #ffffff 0%, #e6f7fd 100%);
+    border: 1.5px solid #27b7ec;
+}
+
+.btn-modifier:hover {
+    background: linear-gradient(to bottom, #ffffff 0%, #cdeefa 100%);
+    box-shadow: 0 0 8px rgba(39, 183, 236, 0.5);
+}
+
+.btn-supprimer {
+    color: #c0392b;
+    background: linear-gradient(to bottom, #ffffff 0%, #fdecec 100%);
+    border: 1.5px solid #e58b8b;
+}
+
+.btn-supprimer:hover {
+    color: #a93226;
+    background: linear-gradient(to bottom, #ffffff 0%, #fad6d6 100%);
+    box-shadow: 0 0 8px rgba(229, 115, 115, 0.5);
+}
+
+/* Pied de page */
+footer {
+    background: linear-gradient(to bottom, #e6ebf1 0%, #d4dce5 100%);
+    border-top: 2px solid #c2ccd8;
+    text-align: center;
+    padding: 8px 12px;
+    font-size: 0.85em;
+    color: #6b7685;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive mobile écran inférieur à 600px */
+@media (max-width: 600px) {
+    header {
+        padding: 10px 20px;
+        gap: 10px;
+    }
+
+    header h1 {
+        font-size: 1.35em;
+    }
+
+    header nav a {
+        padding: 6px 14px;
+        font-size: 0.88em;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    section {
+        margin: 6px auto;
+        border-radius: 20px;
+        padding: 16px;
+    }
+
+    .section-tableau {
+        padding: 4px 10px;
+    }
+
+    .section-tableau h2 {
+        font-size: 1.45em;
+    }
+
+    h2 {
+        font-size: 1.2em;
+    }
+
+    .btn-nouvelle-tache {
+        width: 100%;
+        text-align: center;
+    }
+
+    .filtres {
+        border-radius: 18px;
+        width: 100%;
+    }
+
+    /* Champs plus grands pour le tactile et 16px pour éviter le zoom iOS */
+    input,
+    textarea,
+    select {
+        padding: 10px 12px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 13px 20px;
+        font-size: 1em;
+    }
+
+    table {
+        font-size: 0.85em;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+
+    .btn-statut,
+    .btn-modifier,
+    .btn-supprimer {
+        padding: 6px 12px;
+        font-size: 0.85em;
+    }
+}

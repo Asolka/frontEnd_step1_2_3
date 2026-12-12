@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todolist - Liste des tâches</title>
+    <link rel="stylesheet" href="styleTDL.css" />
+    <script src="listeTache.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <h1>To Do List</h1>
+      <!-- Barre de navigation -->
+      <nav>
+        <a href="nvlTache.html">Nouvelle tâche</a>
+        <a href="listeTache.html" class="actif">Liste des tâches</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section-tableau">
+        <h2>Liste des tâches</h2>
+
+        <!-- Bouton d'ajout et affichage des tâches archivées -->
+        <div class="barre-actions">
+          <a href="nvlTache.html" class="btn-nouvelle-tache">+ Nouvelle tâche</a>
+
+          <div class="filtres">
+            <label class="filtre-checkbox">
+              <input
+                type="checkbox"
+                id="voirTerminees"
+                onchange="afficherTaches()"
+              />
+              Tâches terminées (archivées)
+            </label>
+          </div>
+        </div>
+
+        <!-- Tableau des tâches -->
+        <div class="tableau-conteneur">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Description</th>
+                <th class="triable" onclick="trierPar('dateCreation')">
+                  Créée le <span class="fleche-tri" id="tri-dateCreation"></span>
+                </th>
+                <th class="triable" onclick="trierPar('dateLimite')">
+                  Date limite <span class="fleche-tri" id="tri-dateLimite"></span>
+                </th>
+                <th class="triable" onclick="trierPar('idPriorite')">
+                  Priorité <span class="fleche-tri" id="tri-idPriorite"></span>
+                </th>
+                <th class="triable" onclick="trierPar('idCategorie')">
+                  Catégorie <span class="fleche-tri" id="tri-idCategorie"></span>
+                </th>
+                <th class="triable" onclick="trierPar('idStatut')">
+                  Statut <span class="fleche-tri" id="tri-idStatut"></span>
+                </th>
+                <th class="triable" onclick="trierPar('idRecurrence')">
+                  Récurrence <span class="fleche-tri" id="tri-idRecurrence"></span>
+                </th>
+                <th>Changer le statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="listeTaches">
+              <!-- Complété en JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Amal, Charles, Noam - Master SYNVA M2 2026</p>
+    </footer>
+  </body>
+</html>
